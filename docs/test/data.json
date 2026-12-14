@@ -108,10 +108,10 @@
  },
  "snap": {
   "fetchedAt": 1793594704620,
-  "checkedAt": 1795579433634,
+  "checkedAt": 1797236038932,
   "fullAt": 1793594704620,
   "tmAt": 1793594704620,
-  "allAt": 1795579433634,
+  "allAt": 1797236038932,
   "feeds": {
    "13tI2vPbkHn0": {
     "name": "Team PA Larcinese/Pinneri 13U",
@@ -836,7 +836,7 @@
     "start_ts": "2026-10-11T17:50:00.000Z",
     "end_ts": "2026-10-11T18:50:00.000Z",
     "opponent_team": {
-     "name": "Outlaws Premier 2030 Grandstrand"
+     "name": "Outlaws National 2030 Grandstrand"
     },
     "score": {
      "team": 2,
