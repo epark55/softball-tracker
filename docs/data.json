@@ -108,10 +108,10 @@
  },
  "snap": {
   "fetchedAt": 1793594704620,
-  "checkedAt": 1797992905143,
+  "checkedAt": 1797996355890,
   "fullAt": 1793594704620,
   "tmAt": 1793594704620,
-  "allAt": 1797992905143,
+  "allAt": 1797996355890,
   "feeds": {
    "13tI2vPbkHn0": {
     "name": "Team PA Larcinese/Pinneri 13U",
@@ -1042,6 +1042,16 @@
     "end_ts": "2027-01-01T23:20:00.000Z",
     "opponent_team": {
      "name": "Hailstorm 13u Bair"
+    },
+    "score": null,
+    "game_status": null
+   },
+   {
+    "id": "237f2848-77fb-4293-98d7-8e03861f1778",
+    "start_ts": "2027-01-02T14:30:00.000Z",
+    "end_ts": "2027-01-02T15:50:00.000Z",
+    "opponent_team": {
+     "name": "Premier one 2030/31"
     },
     "score": null,
     "game_status": null
