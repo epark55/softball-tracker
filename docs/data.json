@@ -73,11 +73,11 @@
   "seedOrder": []
  },
  "snap": {
-  "fetchedAt": 1798483417176,
-  "checkedAt": 1798483417176,
-  "fullAt": 1798483417176,
+  "fetchedAt": 1798486848713,
+  "checkedAt": 1798486848713,
+  "fullAt": 1798486848713,
   "tmAt": 1793594704620,
-  "allAt": 1798483417176,
+  "allAt": 1798486848713,
   "feeds": {
    "9OmIn3ns4vv7": {
     "name": "Team PA 2030 Kammerdeiner",
@@ -105,7 +105,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798483417790
+    "fetchedAt": 1798486849289
    }
   },
   "tm": {
