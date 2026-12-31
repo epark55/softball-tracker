@@ -226,7 +226,13 @@ footer p{margin:0 0 8px}
       var gfield = field.filter(function(x){ return inG(x.key); });
       var gelim = gr.keys ? elim.filter(function(g){ return inG(g.a.k) && inG(g.b.k); }) : elim;
       var gcfg = gr.keys ? Object.assign({}, cfg, {bracketSize: cfg.bracketSize && cfg.bracketSize < gfield.length ? cfg.bracketSize : 0}) : cfg;
-      return {name:gr.name, note:gr.note, keys:gr.keys, cfg:gcfg, elim:gelim, ab:TL.actualBracket(gelim, gfield, gcfg)};
+      /* switch from the projection to the scheduled bracket only once pool play is over or every
+         opening game is on the schedule; one early game alone (often a placeholder) isn't enough */
+      var gab = TL.actualBracket(gelim, gfield, gcfg);
+      var poolOver = pool.length > 0 && pool.every(function(g){ return g.final; });
+      var r1 = gab && gab.rounds[0];
+      if (gab && !poolOver && !(r1 && r1.games.length && !r1.placeholders.length)) gab = null;
+      return {name:gr.name, note:gr.note, keys:gr.keys, cfg:gcfg, elim:gelim, ab:gab};
     });
     var myGroup = groups.find(function(gr){ return !gr.keys || gr.keys[fk]; }) || groups[0];
     var ab = myGroup.ab;
