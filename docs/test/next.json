@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-31T09:48:54.284Z",
+ "checkedAt": "2026-12-31T17:49:48.047Z",
  "found": true,
  "how": "gamechanger",
  "team": "Team PA 2030 Kammerdeiner",
@@ -27,17 +27,10 @@
   "Worth Prospects 14u Gold - Adams"
  ],
  "noGc": [
-  "Beverly Bandits 13U-Estep",
-  "Flood City Elite 14U Carolina",
-  "Hailstorm 13u Bair",
   "Lady Dukes Premier 2031 OH",
-  "Ohio Stingrays 2030 Spangler",
-  "Ohio Storm Premier - 2030 Vitale",
   "Premier One 2030/31",
-  "Team Pa Tobin 13u",
   "Team Pennsylvania 14u Hall/Larcinese",
-  "Turnin2 14u Lesner/Filipiak",
-  "Worth Prospects 14u Gold - Adams"
+  "Turnin2 14u Lesner/Filipiak"
  ],
  "gcWeekend": {
   "start": "2027-01-01",
@@ -60,20 +53,48 @@
     "name": "Team PA 2030 Kammerdeiner"
    },
    {
+    "id": "5SPsaF2T1Xzf",
+    "name": "Beverly Bandits Futures-Estep 2031-32"
+   },
+   {
+    "id": "fA0SNiXIMPXJ",
+    "name": "Flood City Elite 14U Carolina"
+   },
+   {
+    "id": "VzB2H2kjMQhA",
+    "name": "Hailstorm 13u Bair"
+   },
+   {
     "id": "jRj0Mi2IoFR2",
     "name": "Impact Caymol Dibartolomeo 14U"
+   },
+   {
+    "id": "9IP6OQRW1nKe",
+    "name": "Ohio Stingrays Spangler 14U"
+   },
+   {
+    "id": "m3SBq49HA9bK",
+    "name": "Ohio Storm Premier - Vitale 14U"
    },
    {
     "id": "vaGizeBjZImX",
     "name": "Team PA Rasbach 13U"
    },
    {
+    "id": "NA06FNdW5bkf",
+    "name": "Team PA Tobin 13U"
+   },
+   {
     "id": "m0QuD26jFKCE",
     "name": "Unity 14u Rodgers - PA"
    },
    {
-    "id": "bWAgl1fokEJ8",
-    "name": "Unity 14U Williams"
+    "id": "8oaGIgSvif5u",
+    "name": "Unity Williams 14U"
+   },
+   {
+    "id": "wcdbztRNb2BJ",
+    "name": "Worth Prospects Gold 14U"
    }
   ],
   "excludeTeams": [],
