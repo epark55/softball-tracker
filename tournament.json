@@ -1,14 +1,13 @@
 {
-  "title": "Team PA Ghostbuster 14U Alliance Qualifier / 13U Super Cup",
+  "title": "Team PA Yeti Invitational 14u Alliance NEFL National Qualifier",
   "venue": "Highlands Sports Complex, Triadelphia, WV",
-  "dateStart": "2026-10-30",
-  "dateEnd": "2026-11-01",
-  "bracketStart": "2026-11-01",
+  "dateStart": "2027-01-01",
+  "dateEnd": "2027-01-03",
+  "bracketStart": "2027-01-03",
   "bracketSize": 0,
   "follow": "9OmIn3ns4vv7",
   "tmUrls": [
-    "https://tourneymachine.com/Public/Results/Division.aspx?IDTournament=h202608181333467130353119d375842&IDDivision=h20260818133346733f1b7d697cf0a42",
-    "https://tourneymachine.com/Public/Results/Division.aspx?IDTournament=h202608181333467130353119d375842&IDDivision=h202608181333467411ab57b8d787a4e"
+    "https://tourneymachine.com/Public/Results/Division.aspx?IDTournament=h202608220221229882ece851310084d&IDDivision=h202608220418160165dbf9c99adf849"
   ],
   "gcTeams": [
     {
@@ -16,37 +15,58 @@
       "name": "Team PA 2030 Kammerdeiner"
     },
     {
-      "id": "bWAgl1fokEJ8",
-      "name": "Unity 14U Williams"
+      "id": "VzB2H2kjMQhA",
+      "name": "Hailstorm 13u Bair"
     },
     {
-      "id": "m0QuD26jFKCE",
-      "name": "Unity 14u Rodgers - PA"
+      "id": "eozfS7hjZjyu",
+      "name": "Team PA Larcinese/Pinneri 13U"
     },
     {
-      "id": "7GqzHSsWfAiG",
-      "name": "Tri-State Thunder Gold 14U"
+      "id": "5SPsaF2T1Xzf",
+      "name": "Beverly Bandits Futures-Estep 2031-32"
+    },
+    {
+      "id": "wcdbztRNb2BJ",
+      "name": "Worth Prospects Gold 14U"
+    },
+    {
+      "id": "9IP6OQRW1nKe",
+      "name": "Ohio Stingrays Spangler 14U"
+    },
+    {
+      "id": "vaGizeBjZImX",
+      "name": "Team PA Rasbach 13U"
     },
     {
       "id": "jRj0Mi2IoFR2",
       "name": "Impact Caymol Dibartolomeo 14U"
     },
     {
-      "id": "q1r5h3BZmdPR",
-      "name": "Outlaws Premier 2031 Lucia"
+      "id": "m0QuD26jFKCE",
+      "name": "Unity 14u Rodgers - PA"
     },
     {
-      "id": "13tI2vPbkHn0",
-      "name": "Team PA Larcinese/Pinneri 13U"
+      "id": "m3SBq49HA9bK",
+      "name": "Ohio Storm Premier - Vitale 14U"
     },
     {
-      "id": "vaGizeBjZImX",
-      "name": "Team PA Rasbach 13U"
+      "id": "fA0SNiXIMPXJ",
+      "name": "Flood City Elite 14U Carolina"
+    },
+    {
+      "id": "NA06FNdW5bkf",
+      "name": "Team PA Tobin 13U"
+    },
+    {
+      "id": "8oaGIgSvif5u",
+      "name": "Unity Williams 14U"
     }
   ],
   "excludeTeams": [
-    "NJ PRIDE 14 KEITH",
-    "Unity Torres/Delhoyo"
+    "Lady Dukes Premier 2031 OH",
+    "Turnin2 14u Lesner/Filipiak",
+    "Team Pennsylvania 14u Hall/Larcinese"
   ],
   "seedOrder": [],
   "ignoreReports": []
