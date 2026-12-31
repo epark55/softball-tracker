@@ -220,7 +220,19 @@ footer p{margin:0 0 8px}
     var fk = followTeam ? followTeam.key : null;
     fillFollow(roster, followTeam);
     var field = table.filter(function(x){ return x.inField; });
-    var ab = TL.actualBracket(elim, field, cfg);
+    /* one bracket, or one per group when tournament.json lists "brackets" */
+    var groups = TL.bracketGroups(cfg, roster).map(function(gr){
+      var inG = function(k){ return !gr.keys || !!gr.keys[k]; };
+      var gfield = field.filter(function(x){ return inG(x.key); });
+      var gelim = gr.keys ? elim.filter(function(g){ return inG(g.a.k) && inG(g.b.k); }) : elim;
+      var gcfg = gr.keys ? Object.assign({}, cfg, {bracketSize: cfg.bracketSize && cfg.bracketSize < gfield.length ? cfg.bracketSize : 0}) : cfg;
+      return {name:gr.name, note:gr.note, keys:gr.keys, cfg:gcfg, elim:gelim, ab:TL.actualBracket(gelim, gfield, gcfg)};
+    });
+    var myGroup = groups.find(function(gr){ return !gr.keys || gr.keys[fk]; }) || groups[0];
+    var ab = myGroup.ab;
+    var bs = cfg.bracketStart || cfg.dateEnd;
+    var fmtClock = function(t){ var h = +t.slice(0,2); return (h%12 || 12) + ":" + t.slice(3,5) + (h < 12 ? " AM" : " PM"); };
+    var bsTxt = fmtDate(bs.slice(0,10)) + (bs.length > 10 ? ", " + fmtClock(bs.slice(11,16)) : "");
 
     /* team card */
     if (followTeam){
@@ -252,7 +264,7 @@ footer p{margin:0 0 8px}
     var cross = table.filter(function(x){ return !x.inField; });
     /* name the pool-play day(s), e.g. "Saturday, Oct 31", so it's clear Sunday's bracket games aren't counted */
     var poolDays = []; pool.forEach(function(g){ var d = fmtDay(g.start); if (poolDays.indexOf(d) < 0) poolDays.push(d); });
-    var poolNote = '<p class="muted" style="font-size:13px;margin:0">Pool play only' + (poolDays.length ? ' (' + esc(poolDays.join(' and ')) + ')' : '') +
+    var poolNote = '<p class="muted" style="font-size:13px;margin:0">Pool play only' + (poolDays.length ? ' (' + esc(poolDays.join(' and ')) + (bs.length > 10 ? ', before ' + fmtClock(bs.slice(11,16)) + ' ' + fmtDay(Date.parse(bs.slice(0,10) + 'T12:00:00Z')).split(",")[0] : '') + ')' : '') +
       '. These standings set the bracket seeds; bracket results are in the Bracket section below, and each team\'s full record is on its card. The tournament director\'s official tiebreakers may differ.</p>';
     if (!rows.length) $("stand").innerHTML = '<p class="empty">Standings appear once games are on the schedule.</p>';
     else {
@@ -283,8 +295,11 @@ footer p{margin:0 0 8px}
       }).join("");
     }
 
-    /* bracket */
+    /* bracket(s) */
+    function bracketHtml(G){
+    var cfg = G.cfg, elim = G.elim, ab = G.ab;
     var seeds = TL.seedList(table, cfg, roster);
+    if (G.keys) seeds.list = seeds.list.filter(function(r){ return G.keys[r.key]; });
     var br = TL.buildBracket(seeds.list, elim, cfg.bracketSize || 0);
     var poolDone = pool.length > 0 && pool.every(function(g){ return g.final; });
     var b = "";
@@ -326,12 +341,17 @@ footer p{margin:0 0 8px}
         var meta = m.winner ? "Final" : lg ? "Live" : (m.game && TL.inProgress(m.game, Date.now())) ? "In progress" : (m.game && !m.game.final) ? fmtTime(m.game.start) + " · " + fmtDay(m.game.start).split(",")[0] : (m.game && m.game.conflict) ? "Scores differ, check GameChanger" : "Not scheduled yet";
         return '<div class="match">' + side(m.a, m.sa, m.winner && m.winner===m.a, m.loser && m.loser===m.a) + side(m.b, m.sb, m.winner && m.winner===m.b, m.loser && m.loser===m.b) + '<div class="meta">' + esc(meta) + '</div></div>';
       };
-      b += '<div class="sec-head" style="margin:0"><span class="' + tagCls + '">' + esc(label) + '</span><span class="muted" style="font-size:13px">' + br.size + ' teams · bracket play ' + esc(fmtDate(TL.bracketDay(cfg))) + '</span></div>';
+      b += '<div class="sec-head" style="margin:0"><span class="' + tagCls + '">' + esc(label) + '</span><span class="muted" style="font-size:13px">' + br.size + ' teams · bracket play ' + esc(bsTxt) + '</span></div>';
       if (br.champion && !br.champion.tbd) b += '<div class="champ"><span class="eyebrow">Champion</span><strong>' + esc(br.champion.name) + '</strong></div>';
       b += '<div class="bracket">' + br.rounds.map(function(r){ return '<div class="round"><div class="eyebrow">' + esc(r.name) + '</div><div class="rmatches">' + r.matches.map(card).join("") + '</div></div>'; }).join("") + '</div>';
       if (br.third) b += '<div class="round third"><div class="eyebrow">Consolation (3rd place, if played)</div>' + card(br.third) + '</div>';
       b += '<p class="muted" style="font-size:13px;margin:0">Projected until the bracket games are on the schedule; then this switches to the real matchups.</p>';
     }
+    return b;
+    }
+    var b = groups.map(function(G){
+      return (G.name ? '<h3 style="margin:22px 0 2px">' + esc(G.name) + '</h3>' + (G.note ? '<p class="muted" style="font-size:13px;margin:0 0 8px">' + esc(G.note) + '</p>' : '') : '') + bracketHtml(G);
+    }).join("");
     var tm = snap && snap.tm;
     var tml = tmLinks(cfg);
     if (tml.length && tm){

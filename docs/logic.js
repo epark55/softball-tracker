@@ -97,7 +97,7 @@ var TL = (function(){
        report of the pair is the same game, whatever time each page shows. */
     var bDay = bracketDay(cfg);
     function compatible(t1, t2){ var d = Math.abs(Date.parse(t1) - Date.parse(t2)), h = 3600000;
-      return d <= 75*60000 || Math.abs(d - 12*h) <= 75*60000 || localDate(t1) >= bDay; }
+      return d <= 75*60000 || Math.abs(d - 12*h) <= 75*60000 || isElim(t1, cfg); }
     function better(t1, t2){
       var d = Math.abs(Date.parse(t1) - Date.parse(t2)), h = 3600000;
       if (Math.abs(d - 12*h) <= 75*60000){ var day1 = hourOf(t1) >= 6 && hourOf(t1) <= 21; return day1 ? t1 : t2; }
@@ -279,9 +279,29 @@ var TL = (function(){
       .map(function(g){ return {id:g.id, start_ts:g.start_ts, end_ts:g.end_ts||null, home_away:g.home_away||null, opponent_team:{name:(g.opponent_team&&g.opponent_team.name)||""}, score:g.score||null, game_status:g.game_status||null}; });
   }
   /* ---------- pool play vs bracket ---------- */
-  function bracketDay(cfg){ return cfg.bracketStart || cfg.dateEnd; }
-  function poolGames(games, cfg){ var d = bracketDay(cfg); return games.filter(function(g){ return localDate(g.start) < d; }); }
-  function elimGames(games, cfg){ var d = bracketDay(cfg); return games.filter(function(g){ return localDate(g.start) >= d; }); }
+  /* bracketStart is a date ("2027-01-03": bracket play is that whole day on) or a date and Eastern
+     time ("2027-01-02T15:00": bracket play starts mid-day, games from then on are bracket games) */
+  function bracketDay(cfg){ return (cfg.bracketStart || cfg.dateEnd).slice(0,10); }
+  function localStamp(ts){
+    var p = {}; new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"})
+      .formatToParts(new Date(ts)).forEach(function(x){ p[x.type] = x.value; });
+    return p.year + "-" + p.month + "-" + p.day + "T" + p.hour + ":" + p.minute;
+  }
+  function isElim(ts, cfg){
+    var b = cfg.bracketStart || cfg.dateEnd;
+    return b.length > 10 ? localStamp(ts) >= b : localDate(ts) >= b;
+  }
+  function poolGames(games, cfg){ return games.filter(function(g){ return !isElim(g.start, cfg); }); }
+  function elimGames(games, cfg){ return games.filter(function(g){ return isElim(g.start, cfg); }); }
+  /* separate brackets for groups of teams (cfg.brackets: [{name, teams:[...], note}]); one bracket
+     of every team when it isn't set. Seeds within a group follow the overall pool standings. */
+  function bracketGroups(cfg, roster){
+    if (!cfg.brackets || !cfg.brackets.length) return [{name:null, keys:null}];
+    return cfg.brackets.map(function(b){
+      var keys = {}; (b.teams||[]).forEach(function(n){ var c = canon(n, roster); if (c.inField) keys[c.key] = true; });
+      return {name:b.name||null, note:b.note||null, keys:keys};
+    });
+  }
   /* standings with every tournament team listed, even before they play */
   function table(games, roster){
     var t = standings(games);
@@ -390,6 +410,6 @@ var TL = (function(){
   return {actualBracket:actualBracket, extractBody:extractBody, parseTabId:parseTabId, gcIdFromLink:gcIdFromLink, norm:norm, similar:similar, inWindow:inWindow, localDate:localDate,
           buildRoster:buildRoster, canon:canon, mergeGames:mergeGames, standings:standings, parseTM:parseTM, combineTM:combineTM, trimGames:trimGames, TZ:TZ,
           inProgress:inProgress, unreported:unreported, liveTeamIds:liveTeamIds, inGameHours:inGameHours, teamsForFull:teamsForFull, teamsForLive:teamsForLive,
-          poolGames:poolGames, elimGames:elimGames, table:table, seedList:seedList, slotOrder:slotOrder, buildBracket:buildBracket, bracketDay:bracketDay};
+          poolGames:poolGames, elimGames:elimGames, isElim:isElim, localStamp:localStamp, bracketGroups:bracketGroups, table:table, seedList:seedList, slotOrder:slotOrder, buildBracket:buildBracket, bracketDay:bracketDay};
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = TL;
