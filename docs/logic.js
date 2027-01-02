@@ -186,7 +186,24 @@ var TL = (function(){
     });
     return list.sort(function(x,y){ return x.start < y.start ? -1 : x.start > y.start ? 1 : 0; });
   }
-  function standings(games){
+  /* tiebreakers after win percentage, from cfg.tiebreakers: "ra" fewest runs allowed,
+     "rd" best run differential, "rs" most runs scored. Default: runs allowed, then run differential. */
+  var TB = {ra:function(x,y){ return x.ra-y.ra; }, rd:function(x,y){ return y.rd-x.rd; }, rs:function(x,y){ return y.rs-x.rs; }};
+  var TB_NAME = {ra:"fewest runs allowed", rd:"run differential", rs:"most runs scored"};
+  function tiebreakers(cfg){
+    var l = (cfg && cfg.tiebreakers || []).filter(function(k){ return TB[k]; });
+    return l.length ? l : ["ra","rd"];
+  }
+  function tiebreakText(cfg){ return "Wins, then " + tiebreakers(cfg).map(function(k){ return TB_NAME[k]; }).join(", then "); }
+  function rank(cfg){
+    var l = tiebreakers(cfg);
+    return function(x,y){
+      var d = (y.inField-x.inField) || (y.pct-x.pct); if (d) return d;
+      for (var i=0; i<l.length; i++){ d = TB[l[i]](x,y); if (d) return d; }
+      return x.name.localeCompare(y.name);
+    };
+  }
+  function standings(games, cfg){
     var t = {};
     function row(side){ return t[side.k] || (t[side.k] = {key:side.k, name:side.n, inField:side.inField, w:0,l:0,tie:0,rs:0,ra:0,gp:0}); }
     games.forEach(function(g){
@@ -198,7 +215,7 @@ var TL = (function(){
       });
     });
     return Object.keys(t).map(function(k){ var r=t[k]; r.rd = r.rs - r.ra; r.pct = r.gp ? (r.w + r.tie/2)/r.gp : 0; return r; })
-      .sort(function(x,y){ return (y.inField-x.inField) || (y.pct-x.pct) || (x.ra-y.ra) || (y.rd-x.rd) || x.name.localeCompare(y.name); });
+      .sort(rank(cfg));
   }
   /* Tourney Machine division page text */
   function parseTM(text){
@@ -303,10 +320,10 @@ var TL = (function(){
     });
   }
   /* standings with every tournament team listed, even before they play */
-  function table(games, roster){
-    var t = standings(games);
+  function table(games, roster, cfg){
+    var t = standings(games, cfg);
     roster.forEach(function(r){ if (!t.some(function(x){ return x.key===r.key; })) t.push({key:r.key, name:r.name, inField:true, w:0,l:0,tie:0,rs:0,ra:0,rd:0,gp:0,pct:0}); });
-    return t.sort(function(x,y){ return (y.inField-x.inField) || (y.pct-x.pct) || (x.ra-y.ra) || (y.rd-x.rd) || x.name.localeCompare(y.name); });
+    return t.sort(rank(cfg));
   }
   function seedList(tbl, cfg, roster){
     var field = tbl.filter(function(r){ return r.inField; });
@@ -410,6 +427,6 @@ var TL = (function(){
   return {actualBracket:actualBracket, extractBody:extractBody, parseTabId:parseTabId, gcIdFromLink:gcIdFromLink, norm:norm, similar:similar, inWindow:inWindow, localDate:localDate,
           buildRoster:buildRoster, canon:canon, mergeGames:mergeGames, standings:standings, parseTM:parseTM, combineTM:combineTM, trimGames:trimGames, TZ:TZ,
           inProgress:inProgress, unreported:unreported, liveTeamIds:liveTeamIds, inGameHours:inGameHours, teamsForFull:teamsForFull, teamsForLive:teamsForLive,
-          poolGames:poolGames, elimGames:elimGames, isElim:isElim, localStamp:localStamp, bracketGroups:bracketGroups, table:table, seedList:seedList, slotOrder:slotOrder, buildBracket:buildBracket, bracketDay:bracketDay};
+          poolGames:poolGames, elimGames:elimGames, isElim:isElim, localStamp:localStamp, bracketGroups:bracketGroups, table:table, tiebreakText:tiebreakText, seedList:seedList, slotOrder:slotOrder, buildBracket:buildBracket, bracketDay:bracketDay};
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = TL;
