@@ -8,11 +8,11 @@
   "brackets": [
     {
       "name": "NEFL berth bracket",
-      "note": "Teams playing for the tournament's NEFL nationals berth.",
+      "note": "Teams playing for the tournament's NEFL nationals berth. Seeded from pool standings; the 1 seed gets a bye.",
       "teams": [
         "Flood City Elite 14U Carolina",
         "Team PA Tobin 13U",
-        "Ohio Storm Premier - Vitale 14U",
+        "Impact Caymol Dibartolomeo 14U",
         "Unity 14u Rodgers - PA",
         "Hailstorm 13u Bair",
         "Team PA 2030 Kammerdeiner",
@@ -20,16 +20,25 @@
       ]
     },
     {
-      "name": "Already-qualified bracket",
-      "note": "Teams that already have a nationals berth play their own bracket.",
+      "name": "Alliance bracket",
+      "note": "Teams that already have a nationals berth. Matchups were set by the director's schedule, not by pool standings.",
       "teams": [
         "Unity Williams 14U",
         "Beverly Bandits Futures-Estep 2031-32",
-        "Impact Caymol Dibartolomeo 14U",
+        "Ohio Storm Premier - Vitale 14U",
         "Premier One 2030/31",
         "Ohio Stingrays Spangler 14U",
         "Worth Prospects Gold 14U",
         "Team PA Larcinese/Pinneri 13U"
+      ],
+      "seedOrder": [
+        "Unity Williams 14U",
+        "Beverly Bandits Futures-Estep 2031-32",
+        "Premier One 2030/31",
+        "Ohio Stingrays Spangler 14U",
+        "Team PA Larcinese/Pinneri 13U",
+        "Ohio Storm Premier - Vitale 14U",
+        "Worth Prospects Gold 14U"
       ]
     }
   ],

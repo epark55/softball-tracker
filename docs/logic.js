@@ -317,7 +317,7 @@ var TL = (function(){
     if (!cfg.brackets || !cfg.brackets.length) return [{name:null, keys:null}];
     return cfg.brackets.map(function(b){
       var keys = {}; (b.teams||[]).forEach(function(n){ var c = canon(n, roster); if (c.inField) keys[c.key] = true; });
-      return {name:b.name||null, note:b.note||null, keys:keys};
+      return {name:b.name||null, note:b.note||null, keys:keys, seedOrder:(b.seedOrder||[]).filter(Boolean)};
     });
   }
   /* standings with every tournament team listed, even before they play */

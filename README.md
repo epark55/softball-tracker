@@ -17,7 +17,7 @@ The page updates within a few minutes.
 | `title`, `venue` | Shown at the top of the page |
 | `dateStart`, `dateEnd` | Tournament days, as `YYYY-MM-DD`. Scores are only pulled on these days. |
 | `bracketStart` | First day of bracket play (`YYYY-MM-DD`), or a day and Eastern time when it starts mid-day (`2027-01-02T15:00`). Games before it count as pool play. |
-| `brackets` | Optional. Separate brackets for groups of teams, e.g. at a qualifier where teams that already have a berth play their own bracket: `[{name, note, teams: [...]}]`. Leave it out for one bracket of every team. |
+| `brackets` | Optional. Separate brackets for groups of teams, e.g. at a qualifier where teams that already have a berth play their own bracket: `[{name, note, teams: [...], seedOrder: [...]}]`. A bracket's own `seedOrder` fixes its matchups when the director sets them in advance. Leave it out for one bracket of every team. |
 | `bracketSize` | `0` for every team, or `4`, `6`, `8` if only the top teams advance |
 | `follow` | GameChanger id of the team the page highlights by default (viewers can pick their own) |
 | `tmUrls` | Tourney Machine division links. List every division that shares the same pools and bracket. |
