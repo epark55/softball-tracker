@@ -198,7 +198,7 @@ var TL = (function(){
       });
     });
     return Object.keys(t).map(function(k){ var r=t[k]; r.rd = r.rs - r.ra; r.pct = r.gp ? (r.w + r.tie/2)/r.gp : 0; return r; })
-      .sort(function(x,y){ return (y.inField-x.inField) || (y.pct-x.pct) || (y.rd-x.rd) || (x.ra-y.ra) || x.name.localeCompare(y.name); });
+      .sort(function(x,y){ return (y.inField-x.inField) || (y.pct-x.pct) || (x.ra-y.ra) || (y.rd-x.rd) || x.name.localeCompare(y.name); });
   }
   /* Tourney Machine division page text */
   function parseTM(text){
@@ -286,7 +286,7 @@ var TL = (function(){
   function table(games, roster){
     var t = standings(games);
     roster.forEach(function(r){ if (!t.some(function(x){ return x.key===r.key; })) t.push({key:r.key, name:r.name, inField:true, w:0,l:0,tie:0,rs:0,ra:0,rd:0,gp:0,pct:0}); });
-    return t.sort(function(x,y){ return (y.inField-x.inField) || (y.pct-x.pct) || (y.rd-x.rd) || (x.ra-y.ra) || x.name.localeCompare(y.name); });
+    return t.sort(function(x,y){ return (y.inField-x.inField) || (y.pct-x.pct) || (x.ra-y.ra) || (y.rd-x.rd) || x.name.localeCompare(y.name); });
   }
   function seedList(tbl, cfg, roster){
     var field = tbl.filter(function(r){ return r.inField; });
