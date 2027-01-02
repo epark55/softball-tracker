@@ -186,7 +186,7 @@ var TL = (function(){
     });
     return list.sort(function(x,y){ return x.start < y.start ? -1 : x.start > y.start ? 1 : 0; });
   }
-  /* tiebreakers after win percentage, from cfg.tiebreakers: "ra" fewest runs allowed,
+  /* teams rank by wins (a tie counts half), then fewer losses, then tiebreakers from cfg.tiebreakers: "ra" fewest runs allowed,
      "rd" best run differential, "rs" most runs scored. Default: runs allowed, then run differential. */
   var TB = {ra:function(x,y){ return x.ra-y.ra; }, rd:function(x,y){ return y.rd-x.rd; }, rs:function(x,y){ return y.rs-x.rs; }};
   var TB_NAME = {ra:"fewest runs allowed", rd:"run differential", rs:"most runs scored"};
@@ -198,7 +198,7 @@ var TL = (function(){
   function rank(cfg){
     var l = tiebreakers(cfg);
     return function(x,y){
-      var d = (y.inField-x.inField) || (y.pct-x.pct); if (d) return d;
+      var d = (y.inField-x.inField) || ((y.w + y.tie/2) - (x.w + x.tie/2)) || (x.l-y.l); if (d) return d;
       for (var i=0; i<l.length; i++){ d = TB[l[i]](x,y); if (d) return d; }
       return x.name.localeCompare(y.name);
     };
