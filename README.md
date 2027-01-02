@@ -21,7 +21,7 @@ The page updates within a few minutes.
 | `bracketSize` | `0` for every team, or `4`, `6`, `8` if only the top teams advance |
 | `follow` | GameChanger id of the team the page highlights by default (viewers can pick their own) |
 | `tmUrls` | Tourney Machine division links. List every division that shares the same pools and bracket. |
-| `gcTeams` | Each team's GameChanger id and name. The id is the part after `/teams/` in its GameChanger link. |
+| `gcTeams` | Each team's GameChanger id and name. The id is the part after `/teams/` in its GameChanger link. Add `aliases` (e.g. `"aliases": ["Flood City 2030 Westover 14U"]`) when other teams' GameChanger pages list it under a different name, so the same game isn't counted twice. |
 | `excludeTeams` | Teams on Tourney Machine's list that aren't actually playing |
 | `ignoreReports` | A wrong score one team's GameChanger page reports, to skip: `{team, opponent, start, score: "7-0"}`. Skipped only while it still says that score. |
 | `tiebreakers` | Optional. How teams with the same wins and losses are ranked for standings and seeds, in order: `"ra"` fewest runs allowed, `"rd"` run differential, `"rs"` most runs scored. Leave it out and the page uses `["ra", "rd"]`, with a menu above the standings that lets viewers switch to run differential first; set it (e.g. `["rd", "ra"]`) when the tournament's rule is known, and the menu is replaced by that fixed order. |

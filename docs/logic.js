@@ -45,7 +45,8 @@ var TL = (function(){
       for (var i=0;i<roster.length;i++){ if (similar(roster[i].name,name) >= MATCH){ Object.assign(roster[i], extra||{}); return; } }
       roster.push(Object.assign({key:"t"+roster.length, name:name}, extra||{}));
     }
-    (cfg.gcTeams||[]).forEach(function(t){ add(t.name, {gcId:t.id}); });
+    /* aliases: other names a team appears under on opponents' GameChanger pages */
+    (cfg.gcTeams||[]).forEach(function(t){ add(t.name, {gcId:t.id, aliases:(t.aliases||[]).filter(Boolean)}); });
     var out = (cfg.excludeTeams || []).filter(Boolean);
     function excluded(n){ return out.some(function(x){ return similar(x, n) >= MATCH; }); }
     /* following just our team between tournaments: last tournament's team list doesn't apply */
@@ -54,7 +55,7 @@ var TL = (function(){
   }
   function canon(name, roster){
     var best=null, bs=0;
-    roster.forEach(function(r){ var s = similar(r.name,name); if (s>bs){bs=s;best=r;} });
+    roster.forEach(function(r){ [r.name].concat(r.aliases||[]).forEach(function(n){ var s = similar(n,name); if (s>bs){bs=s;best=r;} }); });
     if (best && bs >= MATCH) return {key:best.key, name:best.name, inField:true};
     return {key:"x:"+norm(name), name:name, inField:false};
   }
