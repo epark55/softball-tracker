@@ -202,10 +202,10 @@
   "ignoreReports": []
  },
  "snap": {
-  "fetchedAt": 1798905327032,
-  "checkedAt": 1798905327032,
-  "fullAt": 1798905327032,
-  "tmAt": 1798904564935,
+  "fetchedAt": 1798905517584,
+  "checkedAt": 1798905517584,
+  "fullAt": 1798905517584,
+  "tmAt": 1798905517584,
   "allAt": 1798736844615,
   "feeds": {
    "9OmIn3ns4vv7": {
@@ -240,7 +240,7 @@
       "game_status": "completed"
      }
     ],
-    "fetchedAt": 1798905327323
+    "fetchedAt": 1798905517844
    },
    "VzB2H2kjMQhA": {
     "name": "Hailstorm 13u Bair",
@@ -285,7 +285,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798905327813
+    "fetchedAt": 1798905518388
    },
    "eozfS7hjZjyu": {
     "name": "Team PA Larcinese/Pinneri 13U",
@@ -308,12 +308,15 @@
       "id": "67d0319b-028f-4805-8f38-8b32cadf5ce3",
       "start_ts": "2027-01-02T16:00:00.000Z",
       "end_ts": "2027-01-02T17:20:00.000Z",
-      "home_away": null,
+      "home_away": "home",
       "opponent_team": {
        "name": "Worth Prospects Gold 14U"
       },
-      "score": null,
-      "game_status": null
+      "score": {
+       "team": 0,
+       "opponent_team": 0
+      },
+      "game_status": "new"
      },
      {
       "id": "99d60090-6c8c-4a27-a40b-88c3d481cf86",
@@ -327,7 +330,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798905328303
+    "fetchedAt": 1798905518900
    },
    "5SPsaF2T1Xzf": {
     "name": "Beverly Bandits Futures-Estep 2031-32",
@@ -369,7 +372,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798905328836
+    "fetchedAt": 1798905519440
    },
    "wcdbztRNb2BJ": {
     "name": "Worth Prospects Gold 14U",
@@ -392,15 +395,18 @@
       "id": "002553f6-605b-41ac-841d-23e6752c420e",
       "start_ts": "2027-01-02T16:00:00.000Z",
       "end_ts": "2027-01-02T17:20:00.000Z",
-      "home_away": null,
+      "home_away": "away",
       "opponent_team": {
        "name": "Team PA Larcinese/Pinneri 13U"
       },
-      "score": null,
-      "game_status": null
+      "score": {
+       "team": 0,
+       "opponent_team": 0
+      },
+      "game_status": "new"
      }
     ],
-    "fetchedAt": 1798905329386
+    "fetchedAt": 1798905519989
    },
    "9IP6OQRW1nKe": {
     "name": "Ohio Stingrays Spangler 14U",
@@ -442,7 +448,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798905329983
+    "fetchedAt": 1798905520618
    },
    "vaGizeBjZImX": {
     "name": "Team PA Rasbach 13U",
@@ -484,7 +490,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798905330683
+    "fetchedAt": 1798905521135
    },
    "jRj0Mi2IoFR2": {
     "name": "Impact Caymol Dibartolomeo 14U",
@@ -529,7 +535,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798905331251
+    "fetchedAt": 1798905521704
    },
    "m0QuD26jFKCE": {
     "name": "Unity 14u Rodgers - PA",
@@ -552,7 +558,7 @@
       "id": "7e290033-fb86-4042-8414-a1792f798cb0",
       "start_ts": "2027-01-02T16:00:00.000Z",
       "end_ts": "2027-01-02T17:20:00.000Z",
-      "home_away": "away",
+      "home_away": "home",
       "opponent_team": {
        "name": "Impact Caymol Dibartolomeo 14U"
       },
@@ -585,7 +591,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798905331806
+    "fetchedAt": 1798905522248
    },
    "m3SBq49HA9bK": {
     "name": "Ohio Storm Premier - Vitale 14U",
@@ -627,7 +633,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798905332350
+    "fetchedAt": 1798905522801
    },
    "fA0SNiXIMPXJ": {
     "name": "Flood City Elite 14U Carolina",
@@ -661,7 +667,7 @@
       "game_status": "completed"
      }
     ],
-    "fetchedAt": 1798905332867
+    "fetchedAt": 1798905523319
    },
    "NA06FNdW5bkf": {
     "name": "Team PA Tobin 13U",
@@ -695,12 +701,12 @@
       "game_status": "completed"
      }
     ],
-    "fetchedAt": 1798905333421
+    "fetchedAt": 1798905523833
    },
    "8oaGIgSvif5u": {
     "name": "Unity Williams 14U",
     "games": [],
-    "fetchedAt": 1798905334001
+    "fetchedAt": 1798905524406
    }
   },
   "tm": {
