@@ -202,9 +202,9 @@
   "ignoreReports": []
  },
  "snap": {
-  "fetchedAt": 1798905517584,
-  "checkedAt": 1798905517584,
-  "fullAt": 1798905517584,
+  "fetchedAt": 1798905708733,
+  "checkedAt": 1798905708733,
+  "fullAt": 1798905708733,
   "tmAt": 1798905517584,
   "allAt": 1798736844615,
   "feeds": {
@@ -240,7 +240,7 @@
       "game_status": "completed"
      }
     ],
-    "fetchedAt": 1798905517844
+    "fetchedAt": 1798905709045
    },
    "VzB2H2kjMQhA": {
     "name": "Hailstorm 13u Bair",
@@ -285,7 +285,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798905518388
+    "fetchedAt": 1798905709535
    },
    "eozfS7hjZjyu": {
     "name": "Team PA Larcinese/Pinneri 13U",
@@ -308,7 +308,7 @@
       "id": "67d0319b-028f-4805-8f38-8b32cadf5ce3",
       "start_ts": "2027-01-02T16:00:00.000Z",
       "end_ts": "2027-01-02T17:20:00.000Z",
-      "home_away": "home",
+      "home_away": "away",
       "opponent_team": {
        "name": "Worth Prospects Gold 14U"
       },
@@ -316,7 +316,7 @@
        "team": 0,
        "opponent_team": 0
       },
-      "game_status": "new"
+      "game_status": "live"
      },
      {
       "id": "99d60090-6c8c-4a27-a40b-88c3d481cf86",
@@ -330,7 +330,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798905518900
+    "fetchedAt": 1798905710024
    },
    "5SPsaF2T1Xzf": {
     "name": "Beverly Bandits Futures-Estep 2031-32",
@@ -372,7 +372,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798905519440
+    "fetchedAt": 1798905710733
    },
    "wcdbztRNb2BJ": {
     "name": "Worth Prospects Gold 14U",
@@ -395,7 +395,7 @@
       "id": "002553f6-605b-41ac-841d-23e6752c420e",
       "start_ts": "2027-01-02T16:00:00.000Z",
       "end_ts": "2027-01-02T17:20:00.000Z",
-      "home_away": "away",
+      "home_away": "home",
       "opponent_team": {
        "name": "Team PA Larcinese/Pinneri 13U"
       },
@@ -403,10 +403,10 @@
        "team": 0,
        "opponent_team": 0
       },
-      "game_status": "new"
+      "game_status": "live"
      }
     ],
-    "fetchedAt": 1798905519989
+    "fetchedAt": 1798905711277
    },
    "9IP6OQRW1nKe": {
     "name": "Ohio Stingrays Spangler 14U",
@@ -448,7 +448,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798905520618
+    "fetchedAt": 1798905711801
    },
    "vaGizeBjZImX": {
     "name": "Team PA Rasbach 13U",
@@ -490,7 +490,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798905521135
+    "fetchedAt": 1798905712340
    },
    "jRj0Mi2IoFR2": {
     "name": "Impact Caymol Dibartolomeo 14U",
@@ -521,7 +521,7 @@
        "team": 0,
        "opponent_team": 0
       },
-      "game_status": "new"
+      "game_status": "live"
      },
      {
       "id": "25bbca18-ff61-48ba-b1bb-e206122169a6",
@@ -535,7 +535,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798905521704
+    "fetchedAt": 1798905712906
    },
    "m0QuD26jFKCE": {
     "name": "Unity 14u Rodgers - PA",
@@ -566,7 +566,7 @@
        "team": 0,
        "opponent_team": 0
       },
-      "game_status": "new"
+      "game_status": "live"
      },
      {
       "id": "36874683-355e-4543-b3a1-ad879a351ec1",
@@ -591,7 +591,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798905522248
+    "fetchedAt": 1798905713429
    },
    "m3SBq49HA9bK": {
     "name": "Ohio Storm Premier - Vitale 14U",
@@ -633,7 +633,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798905522801
+    "fetchedAt": 1798905713965
    },
    "fA0SNiXIMPXJ": {
     "name": "Flood City Elite 14U Carolina",
@@ -667,7 +667,7 @@
       "game_status": "completed"
      }
     ],
-    "fetchedAt": 1798905523319
+    "fetchedAt": 1798905714462
    },
    "NA06FNdW5bkf": {
     "name": "Team PA Tobin 13U",
@@ -701,12 +701,12 @@
       "game_status": "completed"
      }
     ],
-    "fetchedAt": 1798905523833
+    "fetchedAt": 1798905714993
    },
    "8oaGIgSvif5u": {
     "name": "Unity Williams 14U",
     "games": [],
-    "fetchedAt": 1798905524406
+    "fetchedAt": 1798905715578
    }
   },
   "tm": {
