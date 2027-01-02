@@ -119,6 +119,7 @@ tr.me td{background:color-mix(in srgb,var(--optic) 18%,var(--surface))}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .linkbtn{font:inherit;color:var(--accent);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 .follow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.tbpick{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}.tbpick select{font:13px var(--body);padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg);max-width:100%}
 .follow select{font:15px var(--body);padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);max-width:100%}
 footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
 footer p{margin:0 0 8px}
@@ -140,7 +141,7 @@ footer p{margin:0 0 8px}
   <section id="sec-team" aria-labelledby="t-team"><h2 id="t-team" class="eyebrow" style="font-size:13px">Team you're following</h2><div id="team"></div></section>
 
   <section aria-labelledby="t-stand">
-    <div class="sec-head"><h2 id="t-stand">Standings</h2><span id="stand-rule" class="muted" style="font-size:13px">Wins, then fewest runs allowed, then run differential</span></div>
+    <div class="sec-head"><h2 id="t-stand">Standings</h2><span id="stand-rule" class="muted" style="font-size:13px">Wins, then fewest runs allowed, then run differential</span><label id="stand-pick" class="muted tbpick" for="tb" hidden>Wins, then<select id="tb"><option value="ra,rd">fewest runs allowed, then run differential</option><option value="rd,ra">run differential, then fewest runs allowed</option></select></label></div>
     <div id="stand"></div>
   </section>
 
@@ -195,6 +196,8 @@ footer p{margin:0 0 8px}
   }
   $("follow").addEventListener("change", function(e){ try{ localStorage.setItem(KEY, e.target.value); }catch(err){} render(); });
 
+  function tbKey(){ return "tiebreakers:" + (cfg ? (cfg.title||"") + "|" + (cfg.dateStart||"") : ""); }
+  $("tb").addEventListener("change", function(e){ try{ localStorage.setItem(tbKey(), e.target.value); }catch(err){} render(); });
   function render(){
     if (!cfg){ $("h-title").textContent = "No tournament set up yet"; $("h-dates").textContent = "Tournament tracker";
       $("team").innerHTML = '<p class="empty">Tournament details haven\'t been added yet.</p>';
@@ -214,9 +217,18 @@ footer p{margin:0 0 8px}
     var roster = TL.buildRoster(cfg, snap);
     var games = TL.mergeGames(cfg, snap, roster);
     var pool = TL.poolGames(games, cfg), elim = TL.elimGames(games, cfg);
-    var table = TL.table(pool, roster, cfg);
-    if ($("stand-rule")) $("stand-rule").textContent = TL.tiebreakText(cfg);
-    var overall = TL.table(games, roster, cfg);
+    /* tiebreakers: fixed when tournament.json sets them, otherwise the viewer can pick (default first) */
+    var tcfg = cfg, tbFixed = !!(cfg.tiebreakers && cfg.tiebreakers.length);
+    if (!tbFixed){
+      var tbv = null; try{ tbv = localStorage.getItem(tbKey()); }catch(e){}
+      if (tbv && ![].some.call($("tb").options, function(o){ return o.value===tbv; })) tbv = null;
+      $("tb").value = tbv || "ra,rd";
+      tcfg = Object.assign({}, cfg, {tiebreakers: $("tb").value.split(",")});
+    }
+    $("stand-rule").hidden = !tbFixed; $("stand-pick").hidden = tbFixed;
+    if (tbFixed) $("stand-rule").textContent = TL.tiebreakText(cfg);
+    var table = TL.table(pool, roster, tcfg);
+    var overall = TL.table(games, roster, tcfg);
     var followTeam = followTeamOf(roster);
     var fk = followTeam ? followTeam.key : null;
     fillFollow(roster, followTeam);
