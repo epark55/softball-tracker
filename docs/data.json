@@ -202,9 +202,9 @@
   "ignoreReports": []
  },
  "snap": {
-  "fetchedAt": 1798852169286,
-  "checkedAt": 1798852169286,
-  "fullAt": 1798852169286,
+  "fetchedAt": 1798852359962,
+  "checkedAt": 1798852359962,
+  "fullAt": 1798852359962,
   "tmAt": 1798851596111,
   "allAt": 1798736844615,
   "feeds": {
@@ -237,7 +237,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798852169571
+    "fetchedAt": 1798852360376
    },
    "VzB2H2kjMQhA": {
     "name": "Hailstorm 13u Bair",
@@ -279,7 +279,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798852170109
+    "fetchedAt": 1798852360915
    },
    "eozfS7hjZjyu": {
     "name": "Team PA Larcinese/Pinneri 13U",
@@ -318,7 +318,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798852170741
+    "fetchedAt": 1798852361452
    },
    "5SPsaF2T1Xzf": {
     "name": "Beverly Bandits Futures-Estep 2031-32",
@@ -333,9 +333,9 @@
       },
       "score": {
        "team": 18,
-       "opponent_team": 4
+       "opponent_team": 5
       },
-      "game_status": "live"
+      "game_status": "completed"
      },
      {
       "id": "7fb22f01-e74e-408e-99df-76771f189d3a",
@@ -360,7 +360,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798852171368
+    "fetchedAt": 1798852362079
    },
    "wcdbztRNb2BJ": {
     "name": "Worth Prospects Gold 14U",
@@ -391,7 +391,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798852172008
+    "fetchedAt": 1798852362702
    },
    "9IP6OQRW1nKe": {
     "name": "Ohio Stingrays Spangler 14U",
@@ -400,12 +400,15 @@
       "id": "6a4542ba-a760-40af-88f1-178ff8a19f28",
       "start_ts": "2027-01-02T01:00:00.000Z",
       "end_ts": "2027-01-02T02:00:00.000Z",
-      "home_away": null,
+      "home_away": "away",
       "opponent_team": {
        "name": "Worth Prospects Gold 14U"
       },
-      "score": null,
-      "game_status": null
+      "score": {
+       "team": 0,
+       "opponent_team": 0
+      },
+      "game_status": "new"
      },
      {
       "id": "f5847007-72ac-4d67-93e8-d260de2b7dfb",
@@ -430,7 +433,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798852172662
+    "fetchedAt": 1798852363410
    },
    "vaGizeBjZImX": {
     "name": "Team PA Rasbach 13U",
@@ -472,7 +475,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798852173268
+    "fetchedAt": 1798852364047
    },
    "jRj0Mi2IoFR2": {
     "name": "Impact Caymol Dibartolomeo 14U",
@@ -511,7 +514,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798852173878
+    "fetchedAt": 1798852364980
    },
    "m0QuD26jFKCE": {
     "name": "Unity 14u Rodgers - PA",
@@ -561,7 +564,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798852174497
+    "fetchedAt": 1798852365540
    },
    "m3SBq49HA9bK": {
     "name": "Ohio Storm Premier - Vitale 14U",
@@ -570,12 +573,15 @@
       "id": "e0f8a6c4-cf19-4e0e-92b6-9259efd3f806",
       "start_ts": "2027-01-02T01:00:00.000Z",
       "end_ts": "2027-01-02T02:20:00.000Z",
-      "home_away": null,
+      "home_away": "home",
       "opponent_team": {
        "name": "Impact Caymol Dibartolomeo 14U"
       },
-      "score": null,
-      "game_status": null
+      "score": {
+       "team": 0,
+       "opponent_team": 0
+      },
+      "game_status": "new"
      },
      {
       "id": "8a1acdd5-c71d-438e-aa51-aed5cda5bc7e",
@@ -600,7 +606,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798852175102
+    "fetchedAt": 1798852366191
    },
    "fA0SNiXIMPXJ": {
     "name": "Flood City Elite 14U Carolina",
@@ -631,7 +637,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798852175677
+    "fetchedAt": 1798852366784
    },
    "NA06FNdW5bkf": {
     "name": "Team PA Tobin 13U",
@@ -648,7 +654,7 @@
        "team": 5,
        "opponent_team": 18
       },
-      "game_status": "live"
+      "game_status": "completed"
      },
      {
       "id": "85196405-f817-4a83-ae70-13c57d682621",
@@ -662,12 +668,12 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798852176285
+    "fetchedAt": 1798852367383
    },
    "8oaGIgSvif5u": {
     "name": "Unity Williams 14U",
     "games": [],
-    "fetchedAt": 1798852176966
+    "fetchedAt": 1798852368005
    }
   },
   "tm": {
