@@ -406,6 +406,8 @@ footer p{margin:0 0 8px}
   /* the job publishes every check to the repository's "live" branch (no site rebuild needed) */
   /* fixed repo name, so the page works on its own domain (softball.edparkermedia.com) and on github.io */
   var LIVE_URL = "https://raw.githubusercontent.com/epark55/softball-tracker/live/data.json";
+  /* after an automatic reload for a new version, go back to where the viewer was */
+  var restoreY = null; try{ var sy = sessionStorage.getItem("scrollY"); if (sy != null){ sessionStorage.removeItem("scrollY"); restoreY = +sy; } }catch(e){}
   async function load(){
     try {
       var d = null, site = null;
@@ -416,11 +418,38 @@ footer p{margin:0 0 8px}
       if (!d || (site && t(site) >= t(d)) || (site && JSON.stringify(site.base) !== JSON.stringify(d.base))) d = site;
       if (!d) throw new Error("no data");
       cfg = d.cfg || null; snap = d.snap || null; msg(null); render();
+      if (restoreY != null){ var y = restoreY; restoreY = null; requestAnimationFrame(function(){ window.scrollTo(0, y); }); }
     } catch(e){ msg("Couldn't load the latest scores. This page tries again every minute."); if (cfg) render(); }
   }
   load();
   setInterval(load, 60000);
-  document.addEventListener("visibilitychange", function(){ if (!document.hidden) load(); });
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden){ load(); checkVersion(); } });
+
+  /* pick up fixes to the page itself: every few minutes, and when the page is reopened, compare the
+     published page and rules with the ones this copy started with, and reload if they changed */
+  var pageSig = null, lastCheck = 0;
+  async function sig(){
+    var parts = await Promise.all(["index.html", "logic.js"].map(function(p){
+      return fetch(p + "?v=" + Date.now(), {cache:"no-store"}).then(function(r){ return r.ok ? r.text() : Promise.reject(); });
+    }));
+    var s = parts.join("\n"), h = 0;
+    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
+    return s.length + ":" + h;
+  }
+  async function checkVersion(){
+    if (Date.now() - lastCheck < 60000) return; lastCheck = Date.now();
+    try {
+      var now = await sig();
+      if (!pageSig){ pageSig = now; return; }
+      if (now === pageSig) return;
+      var last = 0; try{ last = +sessionStorage.getItem("reloadedAt") || 0; }catch(e){}
+      if (Date.now() - last < 120000) return;
+      try{ sessionStorage.setItem("reloadedAt", String(Date.now())); sessionStorage.setItem("scrollY", String(window.scrollY)); }catch(e){}
+      location.reload();
+    } catch(e){}
+  }
+  checkVersion();
+  setInterval(checkVersion, 5 * 60000);
 })();
 </script>
 </body>

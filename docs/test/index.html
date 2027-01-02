@@ -449,11 +449,14 @@ footer p{margin:0 0 8px}
       (n.tournamentUrl ? '<a href="' + esc(n.tournamentUrl) + '" target="_blank" rel="noopener">Open on Tourney Machine</a>' : '');
     el.hidden = false;
   }
+  /* after an automatic reload for a new version, go back to where the viewer was */
+  var restoreY = null; try{ var sy = sessionStorage.getItem("scrollY"); if (sy != null){ sessionStorage.removeItem("scrollY"); restoreY = +sy; } }catch(e){}
   async function load(){
     try {
       var d = await fetchTest("data.json");
       if (!d) throw new Error("no data");
       cfg = d.cfg || null; snap = d.snap || null; msg(null); render();
+      if (restoreY != null){ var y = restoreY; restoreY = null; requestAnimationFrame(function(){ window.scrollTo(0, y); }); }
       try { localStorage.setItem(CACHE, JSON.stringify(d)); } catch(e){}
     } catch(e){ msg("Couldn't load the latest scores. This page tries again every minute."); if (cfg) render(); }
     if (Date.now() - nextAt > 10 * 60000){ nextAt = Date.now(); var n = await fetchTest("next.json"); if (n){ var had = !!nextUp; nextUp = n; if (!had && cfg) render(); } }
@@ -465,7 +468,33 @@ footer p{margin:0 0 8px}
   /* TEST: every 75 s. GitHub allows 60 API requests an hour per visitor and counts every one,
      so this stays under (48 an hour); if it ever runs out, the page falls back to the file server. */
   setInterval(load, 75000);
-  document.addEventListener("visibilitychange", function(){ if (!document.hidden) load(); });
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden){ load(); checkVersion(); } });
+
+  /* pick up fixes to the page itself: every few minutes, and when the page is reopened, compare the
+     published page and rules with the ones this copy started with, and reload if they changed */
+  var pageSig = null, lastCheck = 0;
+  async function sig(){
+    var parts = await Promise.all(["index.html", "logic.js"].map(function(p){
+      return fetch(p + "?v=" + Date.now(), {cache:"no-store"}).then(function(r){ return r.ok ? r.text() : Promise.reject(); });
+    }));
+    var s = parts.join("\n"), h = 0;
+    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
+    return s.length + ":" + h;
+  }
+  async function checkVersion(){
+    if (Date.now() - lastCheck < 60000) return; lastCheck = Date.now();
+    try {
+      var now = await sig();
+      if (!pageSig){ pageSig = now; return; }
+      if (now === pageSig) return;
+      var last = 0; try{ last = +sessionStorage.getItem("reloadedAt") || 0; }catch(e){}
+      if (Date.now() - last < 120000) return;
+      try{ sessionStorage.setItem("reloadedAt", String(Date.now())); sessionStorage.setItem("scrollY", String(window.scrollY)); }catch(e){}
+      location.reload();
+    } catch(e){}
+  }
+  checkVersion();
+  setInterval(checkVersion, 5 * 60000);
 })();
 </script>
 </body>
