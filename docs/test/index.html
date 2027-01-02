@@ -70,6 +70,8 @@ section{display:flex;flex-direction:column;gap:12px}
 table{border-collapse:collapse;width:100%;font-size:14px;min-width:440px}
 th{font:600 12px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:right;padding:10px 10px;border-bottom:1px solid var(--line)}
 th:first-child,td:first-child{text-align:left}
+#stand table{min-width:0}
+@media (max-width:480px){#stand th,#stand td{padding-left:5px;padding-right:5px}#stand th:first-child,#stand td:first-child{padding-left:10px}#stand th{letter-spacing:.04em}}
 td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
 tr:last-child td{border-bottom:0}
 tr.me td{background:color-mix(in srgb,var(--optic) 18%,var(--surface))}
@@ -307,6 +309,8 @@ footer p{margin:0 0 8px}
 
     /* standings: pool play only (what seeds the bracket); a team's full record is on its card */
     var rows = table.filter(function(x){ return x.inField; });
+    /* RD column only when run differential is the first tiebreaker; it's RS minus RA otherwise */
+    var showRD = (tcfg.tiebreakers || ["ra"])[0] === "rd";
     var cross = table.filter(function(x){ return !x.inField; });
     /* name the pool-play day(s), e.g. "Saturday, Oct 31", so it's clear Sunday's bracket games aren't counted */
     var poolDays = []; pool.forEach(function(g){ var d = fmtDay(g.start); if (poolDays.indexOf(d) < 0) poolDays.push(d); });
@@ -314,8 +318,8 @@ footer p{margin:0 0 8px}
       '. These standings set the bracket seeds; bracket results are in the Bracket section below, and each team\'s full record is on its card. The tournament director\'s official tiebreakers may differ.</p>';
     if (!rows.length) $("stand").innerHTML = '<p class="empty">Standings appear once games are on the schedule.</p>';
     else {
-      $("stand").innerHTML = '<div class="tbl"><table><thead><tr><th>Team</th><th>W</th><th>L</th><th>T</th><th>RS</th><th>RA</th><th>RD</th></tr></thead><tbody>' +
-        rows.map(function(x){ return '<tr' + (x.key===fk?' class="me"':'') + '><td>' + esc(x.name) + '</td><td>' + x.w + '</td><td>' + x.l + '</td><td>' + x.tie + '</td><td>' + x.rs + '</td><td>' + x.ra + '</td><td>' + (x.rd>0?'+':'') + x.rd + '</td></tr>'; }).join("") +
+      $("stand").innerHTML = '<div class="tbl"><table><thead><tr><th>Team</th><th>W</th><th>L</th><th>T</th><th>RS</th><th>RA</th>' + (showRD ? '<th>RD</th>' : '') + '</tr></thead><tbody>' +
+        rows.map(function(x){ return '<tr' + (x.key===fk?' class="me"':'') + '><td>' + esc(x.name) + '</td><td>' + x.w + '</td><td>' + x.l + '</td><td>' + x.tie + '</td><td>' + x.rs + '</td><td>' + x.ra + '</td>' + (showRD ? '<td>' + (x.rd>0?'+':'') + x.rd + '</td>' : '') + '</tr>'; }).join("") +
         '</tbody></table></div>' +
         (cross.length ? '<p class="muted" style="font-size:13px;margin:0">Also played: ' + cross.map(function(x){ return esc(x.name) + ' (' + x.w + '-' + x.l + ')'; }).join(", ") + '. These teams aren\'t on the Tourney Machine team list.</p>' : '') +
         poolNote;
