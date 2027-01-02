@@ -202,10 +202,10 @@
   "ignoreReports": []
  },
  "snap": {
-  "fetchedAt": 1798894850885,
-  "checkedAt": 1798894850885,
-  "fullAt": 1798894850885,
-  "tmAt": 1798894086530,
+  "fetchedAt": 1798895041549,
+  "checkedAt": 1798895041549,
+  "fullAt": 1798895041549,
+  "tmAt": 1798895041549,
   "allAt": 1798736844615,
   "feeds": {
    "9OmIn3ns4vv7": {
@@ -237,7 +237,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798894851170
+    "fetchedAt": 1798895041855
    },
    "VzB2H2kjMQhA": {
     "name": "Hailstorm 13u Bair",
@@ -260,12 +260,15 @@
       "id": "b44c8fda-b74f-46ca-9072-a5239b4d7843",
       "start_ts": "2027-01-02T13:00:00.000Z",
       "end_ts": "2027-01-02T14:10:00.000Z",
-      "home_away": null,
+      "home_away": "away",
       "opponent_team": {
        "name": "Team PA Larcinese/Pinneri 13U"
       },
-      "score": null,
-      "game_status": null
+      "score": {
+       "team": 0,
+       "opponent_team": 0
+      },
+      "game_status": "live"
      },
      {
       "id": "cb1a8d50-7d53-4492-baf9-c5232a0e94b3",
@@ -279,7 +282,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798894851706
+    "fetchedAt": 1798895042410
    },
    "eozfS7hjZjyu": {
     "name": "Team PA Larcinese/Pinneri 13U",
@@ -288,7 +291,7 @@
       "id": "edd5be65-38f1-448e-b768-faf5d8569fd9",
       "start_ts": "2027-01-02T13:00:00.000Z",
       "end_ts": "2027-01-02T14:20:00.000Z",
-      "home_away": "away",
+      "home_away": "home",
       "opponent_team": {
        "name": "Hailstorm 13u Bair"
       },
@@ -296,7 +299,7 @@
        "team": 0,
        "opponent_team": 0
       },
-      "game_status": "new"
+      "game_status": "live"
      },
      {
       "id": "67d0319b-028f-4805-8f38-8b32cadf5ce3",
@@ -321,7 +324,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798894852193
+    "fetchedAt": 1798895042900
    },
    "5SPsaF2T1Xzf": {
     "name": "Beverly Bandits Futures-Estep 2031-32",
@@ -363,7 +366,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798894852890
+    "fetchedAt": 1798895043435
    },
    "wcdbztRNb2BJ": {
     "name": "Worth Prospects Gold 14U",
@@ -394,7 +397,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798894853489
+    "fetchedAt": 1798895043951
    },
    "9IP6OQRW1nKe": {
     "name": "Ohio Stingrays Spangler 14U",
@@ -436,7 +439,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798894854166
+    "fetchedAt": 1798895044474
    },
    "vaGizeBjZImX": {
     "name": "Team PA Rasbach 13U",
@@ -478,7 +481,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798894854676
+    "fetchedAt": 1798895045009
    },
    "jRj0Mi2IoFR2": {
     "name": "Impact Caymol Dibartolomeo 14U",
@@ -520,7 +523,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798894855392
+    "fetchedAt": 1798895045663
    },
    "m0QuD26jFKCE": {
     "name": "Unity 14u Rodgers - PA",
@@ -537,7 +540,7 @@
        "team": 0,
        "opponent_team": 0
       },
-      "game_status": "new"
+      "game_status": "live"
      },
      {
       "id": "7e290033-fb86-4042-8414-a1792f798cb0",
@@ -573,7 +576,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798894855950
+    "fetchedAt": 1798895046212
    },
    "m3SBq49HA9bK": {
     "name": "Ohio Storm Premier - Vitale 14U",
@@ -615,7 +618,7 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798894856556
+    "fetchedAt": 1798895046741
    },
    "fA0SNiXIMPXJ": {
     "name": "Flood City Elite 14U Carolina",
@@ -646,10 +649,10 @@
        "team": 0,
        "opponent_team": 0
       },
-      "game_status": "new"
+      "game_status": "live"
      }
     ],
-    "fetchedAt": 1798894857133
+    "fetchedAt": 1798895047275
    },
    "NA06FNdW5bkf": {
     "name": "Team PA Tobin 13U",
@@ -680,12 +683,12 @@
       "game_status": null
      }
     ],
-    "fetchedAt": 1798894857648
+    "fetchedAt": 1798895047848
    },
    "8oaGIgSvif5u": {
     "name": "Unity Williams 14U",
     "games": [],
-    "fetchedAt": 1798894858150
+    "fetchedAt": 1798895048361
    }
   },
   "tm": {
